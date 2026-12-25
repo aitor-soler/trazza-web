@@ -1,0 +1,8 @@
+{
+  "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "tilesDark": true,
+  "tilesMax": 19,
+  "attributionText": "© OpenStreetMap contributors",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "geocoder": "https://nominatim.openstreetmap.org/reverse"
+}

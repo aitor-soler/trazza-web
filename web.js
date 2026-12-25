@@ -13,7 +13,12 @@ const EVERY = 10_000;
 
 document.documentElement.lang = lang;
 const main = document.getElementById('main');
-document.getElementById('foot').textContent = t('foot');
+const PRIV = {
+  es: ['privacidad.html', 'Privacidad'], ca: ['privacidad.html', 'Privacitat'], eu: ['privacidad.html', 'Pribatutasuna'], gl: ['privacidad.html', 'Privacidade'],
+  de: ['privacy.html', 'Datenschutz'], fr: ['privacy.html', 'Confidentialité'], it: ['privacy.html', 'Privacy'], pt: ['privacy.html', 'Privacidade'],
+  nl: ['privacy.html', 'Privacy'], pl: ['privacy.html', 'Prywatność'],
+}[lang] || ['privacy.html', 'Privacy'];
+document.getElementById('foot').append(t('foot'), ' · ', el('a', { href: PRIV[0], textContent: PRIV[1] }));
 
 /** Crea un elemento. Los textos entran siempre como texto, nunca como HTML. */
 function el(tag, props = {}, ...kids) {
@@ -61,9 +66,11 @@ function live(view) {
       mapEl.className = '';
       mapEl.textContent = '';
       map = L.map(mapEl, { zoomControl: false, fadeAnimation: false, maxZoom: 17 }).setView(at, 14);
-      const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_';
-      L.tileLayer(`${esri}Base/MapServer/tile/{z}/{y}/{x}`, { attribution: 'Esri, HERE, Garmin, &copy; OpenStreetMap', maxNativeZoom: 16, maxZoom: 17 }).addTo(map);
-      L.tileLayer(`${esri}Reference/MapServer/tile/{z}/{y}/{x}`, { maxNativeZoom: 16, maxZoom: 17, pane: 'shadowPane' }).addTo(map);
+      // OpenStreetMap pide que las webs digan quiénes son: solo se envía el dominio, nunca el enlace del viaje.
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+        maxZoom: 17, className: 'tiles-dark', referrerPolicy: 'strict-origin-when-cross-origin',
+      }).addTo(map);
       map.attributionControl.setPrefix(false);
       marker = L.marker(at, { icon: L.divIcon({ className: 'mk', html: el('span', { textContent: d.avatar }), iconSize: [46, 46], iconAnchor: [23, 23] }) }).addTo(map);
     } else {

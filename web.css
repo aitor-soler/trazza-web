@@ -33,6 +33,9 @@ label { color: var(--muted); font-size: 14px; }
 .sig { margin: 12px 0 0; font-size: 13.5px; }
 .sig.bad { color: #fbbf24; }
 .leaflet-container { background: #0e1116; font: inherit; }
+.tiles-dark { filter: invert(1) grayscale(1) contrast(0.9) brightness(0.78); }
+/* Un pelo más grandes: así no se ven las juntas entre los trozos del mapa. */
+.leaflet-container .tiles-dark img.leaflet-tile { mix-blend-mode: normal; width: 256.6px !important; height: 256.6px !important; }
 .leaflet-control-attribution { background: rgba(11, 13, 18, 0.75) !important; color: var(--muted) !important; font-size: 10px !important; }
 .leaflet-control-attribution a { color: var(--muted) !important; }
 .mk { display: grid !important; place-items: center; font-size: 24px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.6); }
@@ -41,3 +44,13 @@ label { color: var(--muted); font-size: 14px; }
   main.live #map { order: 2; min-height: 0; }
   main.live .panel { width: 360px; border-top: 0; border-right: 1px solid var(--line); }
 }
+footer a { color: inherit; }
+/* Política de privacidad */
+main.doc { max-width: 720px; margin: 0 auto; padding: 8px 18px 32px; display: block; }
+.doc h2 { font-size: 19px; margin: 28px 0 8px; }
+.doc li { color: var(--muted); margin-bottom: 8px; }
+.doc a { color: var(--accent); }
+.doc b { color: var(--text); }
+.doc table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 14.5px; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+.doc th { color: var(--text); }
